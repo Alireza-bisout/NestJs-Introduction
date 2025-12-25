@@ -5,11 +5,18 @@ import { UserModule } from './user/user.module';
 import { LoggerMiddleware } from './middleware/logger.middleware';
 import { UserController } from './user/user.controller';
 import { LoggerFunction } from './middleware/logger';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { TransformerInterceptor } from './interceptor/Transformer.interceptor';
 
 @Module({
   imports: [UserModule],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: TransformerInterceptor
+    }
+  ],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

@@ -1,9 +1,13 @@
 import { Injectable } from "@nestjs/common";
+import { AppService } from "src/app.service";
 
 @Injectable()
 export class UserService {
-    private users: any[] = []
 
+    constructor(private appService: AppService){}
+
+
+    private users: any[] = []
     find() {
         return this.users
     }
